@@ -223,7 +223,8 @@
       const maxH = roadTop - 28;
       scaleH = Math.min(1, maxH / 330);
       car.x = clamp(car.x, 70, WORLD - 70);
-      cam = clamp(cam, 0, Math.max(0, WORLD - W));
+      const half = W * 0.5;
+      cam = clamp(cam, Math.min(half, WORLD * 0.5), Math.max(half, WORLD - half));
     }
 
     function updateDayHud(idx) {
@@ -634,10 +635,12 @@
       if (Math.abs(car.vx) > 10) car.facing = car.vx >= 0 ? 1 : -1;
       car.wheel += (car.vx * dt) / 10;
 
-      const maxCam = Math.max(0, WORLD - W);
-      const camTarget = clamp(car.x - W * 0.5, 0, maxCam);
+      const half = W * 0.5;
+      const camMin = Math.min(half, WORLD * 0.5);
+      const camMax = Math.max(half, WORLD - half);
+      const camTarget = clamp(car.x, camMin, camMax);
       cam += (camTarget - cam) * Math.min(1, dt * 5.5);
-      cam = clamp(cam, 0, maxCam);
+      cam = clamp(cam, camMin, camMax);
 
       if (keys.boost && Math.abs(car.vx) > 60) {
         particles.push({ age: 0, id: Math.random() * 100 });
