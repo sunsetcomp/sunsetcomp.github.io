@@ -392,7 +392,7 @@
         ctx.font = "700 10px Rajdhani, Segoe UI, sans-serif";
         const label = "LARpX HQ";
         const tw = ctx.measureText(label).width;
-        const bx = sx + w / 2 - tw / 2 - 5;
+        const bx = Math.min(W - tw - 14, Math.max(4, sx + w / 2 - tw / 2 - 5));
         const by = Math.max(6, top - 16);
         ctx.fillStyle = "rgba(8, 6, 18, 0.9)";
         ctx.strokeStyle = "#24e5ff";
