@@ -171,7 +171,7 @@
     });
     const maxIdx = days.reduce((m, d, i) => (d.count > (days[m] ? days[m].count : -1) ? i : m), 0);
 
-    const car = { x: Math.max(120, WORLD - 720), vx: 0, facing: 1, wheel: 0 };
+    const car = { x: Math.max(120, WORLD - 360), vx: 0, facing: 1, wheel: 0 };
     let cam = car.x;
     const keys = { left: false, right: false, boost: false };
     let hoverIdx = null;
