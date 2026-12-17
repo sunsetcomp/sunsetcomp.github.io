@@ -1,0 +1,66 @@
+name: Uptime monitor
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Sunset City
+        shell: bash
+        run: |
+          set -euo pipefail
+          url="https://sunsetcomp.github.io/"
+          code=$(curl -sS -o /tmp/sunset-city.html -w "%{http_code}" --max-time 25 "$url")
+          echo "$url -> HTTP $code"
+          test "$code" = "200"
+          grep -q "Sunset City" /tmp/sunset-city.html
+
+      - name: Open incident issue
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const title = "Uptime monitor: Sunset City is down";
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: "open",
+              per_page: 100
+            });
+            if (!issues.some((issue) => issue.title === title)) {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                body: "The scheduled uptime check for https://sunsetcomp.github.io/ failed. Check the Actions log for details."
+              });
+            }
+
+      - name: Close incident issue
+        if: success()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const title = "Uptime monitor: Sunset City is down";
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: "open",
+              per_page: 100
+            });
+            for (const issue of issues.filter((i) => i.title === title)) {
+              await github.rest.issues.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issue.number,
+                state: "closed"
+              });
+            }
