@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sunset City — GitHub mirror of @sunsetcomp</title>
+  <meta name="description" content="Sunset City — the GitHub profile of @sunsetcomp turned into a neon city you can drive through. Profile, stats, repositories and contribution skyline.">
+  <meta name="theme-color" content="#07060f">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Sunset City home">
+      <span class="brand-mark">SC</span>
+      <span class="brand-text">SUNSET <b>CITY</b></span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#city">City</a>
+      <a href="#stats">Stats</a>
+      <a href="#activity">Activity</a>
+      <a href="#repos">Repos</a>
+    </nav>
+    <div class="top-actions">
+      <span class="pill status"><i></i> GitHub mirror</span>
+      <a class="btn btn-ghost" href="https://github.com/sunsetcomp" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">INDEPENDENT DEVELOPER · GERMANY</span>
+        <h1>SUNSET<br><span>CITY</span></h1>
+        <p class="lede">The GitHub profile of <b>@sunsetcomp</b> — rebuilt as a neon city you can actually drive through. Every contribution raised a building on the skyline.</p>
+        <div class="hero-actions">
+          <a href="#city" class="btn btn-primary">▶ Enter the city</a>
+          <a href="https://github.com/sunsetcomp" class="btn btn-outline" target="_blank" rel="noopener">Open GitHub profile ↗</a>
+          <a href="https://www.gitgta.com/sunsetcomp" class="btn btn-link" target="_blank" rel="noopener">GitGTA version ↗</a>
+        </div>
+        <div class="hero-chips" id="heroChips"></div>
+      </div>
+
+      <aside class="hero-card" aria-label="GitHub profile card">
+        <div class="card-glow" aria-hidden="true"></div>
+        <div class="card-head">
+          <img src="assets/avatar.png" alt="Sunset avatar" class="avatar" width="76" height="76">
+          <div>
+            <div class="profile-name" id="profileName">Sunset studio</div>
+            <div class="profile-handle">@sunsetcomp</div>
+          </div>
+        </div>
+        <p class="profile-bio" id="profileBio"></p>
+        <div class="meta" id="profileMeta"></div>
+        <div class="ach" id="profileAch">
+          <span class="ach-title">Achievements</span>
+          <span class="ach-badge">Pull Shark</span>
+          <span class="ach-badge">Quickdraw</span>
+          <span class="ach-badge">YOLO</span>
+        </div>
+        <div class="profile-links" id="profileLinks"></div>
+      </aside>
+    </section>
+
+    <section id="city" class="section city-section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">CONTRIBUTION CITY</span>
+          <h2>Drive through <span>Sunset City</span></h2>
+        </div>
+        <div class="city-legend">
+          <span><i class="dot low"></i> quiet day</span>
+          <span><i class="dot high"></i> 162 commits</span>
+        </div>
+      </div>
+
+      <div class="city-wrap">
+        <canvas id="cityCanvas" tabindex="0" aria-label="Interactive neon city built from GitHub contribution days. Use arrow keys or WASD to drive."></canvas>
+
+        <div class="hud hud-left">
+          <div class="hud-label">CRUISING</div>
+          <div class="hud-speed"><span id="speedVal">0</span><small>km/h</small></div>
+          <div class="hud-sub" id="moodVal">engine idle</div>
+        </div>
+
+        <div class="hud hud-right" id="dayInfo">
+          <div class="hud-label">BUILDING SCAN</div>
+          <div class="hud-date" id="dayDate">—</div>
+          <div class="hud-sub" id="dayCount">hover a building to inspect a day</div>
+        </div>
+
+        <div class="city-controls" aria-label="Touch controls">
+          <button type="button" data-drive="left" aria-label="Drive left">◀</button>
+          <button type="button" data-drive="right" aria-label="Drive right">▶</button>
+          <button type="button" data-drive="boost" class="boost" aria-label="Nitro boost">NITRO</button>
+        </div>
+
+        <div class="city-help">WASD / arrows to drive · Shift for nitro · click the city and hit the gas</div>
+      </div>
+
+      <div class="city-foot">
+        <div class="city-foot-item"><b id="footContrib">528</b><span>contributions in the last year</span></div>
+        <div class="city-foot-item"><b id="footMax">162</b><span>commits on the tallest tower</span></div>
+        <div class="city-foot-item"><b id="footDays">369</b><span>days on the skyline</span></div>
+        <div class="city-foot-item"><b>Rust</b><span>primary stack · Tauri 2 + TypeScript</span></div>
+      </div>
+    </section>
+
+    <section id="stats" class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">GITHUB SNAPSHOT</span>
+          <h2>Profile <span>stats</span></h2>
+        </div>
+        <span class="snapshot" id="snapshotLabel">snapshot</span>
+      </div>
+      <div class="stats-grid" id="statsGrid"></div>
+    </section>
+
+    <section id="activity" class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">CONTRIBUTION HEATMAP</span>
+          <h2>Every day is a <span>block</span></h2>
+        </div>
+        <div class="hm-legend"><span>Less</span><i class="hm-cell level-0"></i><i class="hm-cell level-1"></i><i class="hm-cell level-2"></i><i class="hm-cell level-3"></i><i class="hm-cell level-4"></i><span>More</span></div>
+      </div>
+      <div class="hm-card">
+        <div class="hm-scroll">
+          <div class="heatmap" id="heatmap" role="img" aria-label="Contribution calendar for the last year"></div>
+        </div>
+        <div class="hm-foot" id="hmFoot"></div>
+      </div>
+    </section>
+
+    <section id="repos" class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">REPOSITORIES</span>
+          <h2>Built by <span>Sunset</span></h2>
+        </div>
+        <a class="btn btn-ghost" href="https://github.com/sunsetcomp?tab=repositories" target="_blank" rel="noopener">All repositories ↗</a>
+      </div>
+
+      <article class="feature-card">
+        <div class="feature-media">
+          <img src="assets/larpx.png" alt="LarpX Next launcher interface" loading="lazy">
+        </div>
+        <div class="feature-body">
+          <div class="repo-tags"><span class="tag lang">Rust</span><span class="tag">Tauri 2</span><span class="tag">TypeScript</span><span class="tag live">Featured</span></div>
+          <h3>LarpX Next <span class="muted">/ sunsetcomp/LarpX</span></h3>
+          <p>A fully rewritten launcher for GTA VI Recomp with runner launching, AI assistant, community chat, tweaks with backups, overlay, profiles, auto-updates and a live stats website — shipped across three interface styles: LarpX Next, VODKA 94% and Americas Launcher.</p>
+          <div class="feature-stats">
+            <div><b id="lxStars">10</b><span>stars</span></div>
+            <div><b id="lxReleases">36</b><span>releases</span></div>
+            <div><b id="lxDownloads">850</b><span>downloads</span></div>
+            <div><b id="lxWatchers">1</b><span>watcher</span></div>
+            <div><b id="lxLatest">v4.0.0</b><span>latest</span></div>
+          </div>
+          <div class="repo-actions">
+            <a class="btn btn-primary" href="https://github.com/sunsetcomp/LarpX/releases/latest" target="_blank" rel="noopener">Download launcher</a>
+            <a class="btn btn-outline" href="https://github.com/sunsetcomp/LarpX" target="_blank" rel="noopener">Source ↗</a>
+            <a class="btn btn-link" href="https://sunsetcomp.github.io/LarpX/" target="_blank" rel="noopener">Live stats ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <div class="repos-grid" id="repoList"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand">
+      <span class="brand-mark">SC</span>
+      <div>
+        <strong>Sunset City</strong>
+        <span>GitHub profile mirror of <a href="https://github.com/sunsetcomp" target="_blank" rel="noopener">@sunsetcomp</a></span>
+      </div>
+    </div>
+    <div class="footer-links">
+      <a href="https://github.com/sunsetcomp" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://sunsetcomp.github.io/LarpX/" target="_blank" rel="noopener">LarpX stats ↗</a>
+      <a href="https://fluxer.gg/lwgea7Sl" target="_blank" rel="noopener">Fluxer ↗</a>
+      <a href="https://www.gitgta.com/sunsetcomp" target="_blank" rel="noopener">GitGTA ↗</a>
+    </div>
+    <p class="footer-note" id="footerNote">Static snapshot of public GitHub data. Contributions raise buildings; you just steer.</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
