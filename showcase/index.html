@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4efe6">
+  <meta name="description" content="Sunset Showcase — портфолио работ sunsetcomp: LarpX Next для GTA VI Recomp, 12 языковых мини-проектов (Python, Go, C++, Rust, JavaScript, Swift, Java, Kotlin, PHP, TypeScript, Lua, Zig), сайты и живые дашборды.">
+  <meta name="keywords" content="sunsetcomp, Sunset Showcase, портфолио разработчика, LarpX Next, GTA VI Recomp, Python, Go, C++, Rust, JavaScript, Swift, Java, Kotlin, PHP, TypeScript, Lua, Zig">
+  <meta name="author" content="sunsetcomp">
+  <link rel="canonical" href="https://sunsetcomp.github.io/showcase/">
+  <title>Sunset Showcase — работы и эксперименты sunsetcomp</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="apple-touch-icon" href="./favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Sunset Showcase">
+  <meta property="og:title" content="Sunset Showcase — работы и эксперименты sunsetcomp">
+  <meta property="og:description" content="LarpX Next, 12 языковых мини-проектов, сайты и дашборды — всё в одном портфолио.">
+  <meta property="og:url" content="https://sunsetcomp.github.io/showcase/">
+  <meta property="og:image" content="https://sunsetcomp.github.io/showcase/og-image.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Sunset Polyglot Showcase — 12 языков программирования">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sunset Showcase — работы sunsetcomp">
+  <meta name="twitter:description" content="LarpX Next, 12 языковых мини-проектов, сайты и дашборды.">
+  <meta name="twitter:image" content="https://sunsetcomp.github.io/showcase/og-image.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "name": "Sunset Showcase",
+    "url": "https://sunsetcomp.github.io/showcase/",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "sunsetcomp",
+      "url": "https://github.com/sunsetcomp",
+      "jobTitle": "Independent developer",
+      "knowsAbout": ["Rust", "Tauri", "TypeScript", "Python", "Go", "C++", "JavaScript", "Swift", "Java", "Kotlin", "PHP", "Lua", "Zig"]
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#works">К работам</a>
+  <div class="paper-noise" aria-hidden="true"></div>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Sunset Showcase — на главную">
+        <span class="brand-mark" aria-hidden="true">S.</span>
+        <span class="brand-name"><b>sunset</b><em>showcase</em></span>
+      </a>
+      <nav class="main-nav" id="main-nav" aria-label="Навигация">
+        <a href="#featured">Главный проект</a>
+        <a href="#works">Работы</a>
+        <a href="#languages">Языки</a>
+        <a href="#about">Подход</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Переключить тему" title="Светлая / тёмная тема">
+          <span class="ico-sun" aria-hidden="true">☀</span>
+          <span class="ico-moon" aria-hidden="true">☾</span>
+        </button>
+        <a class="btn btn-ink btn-sm" href="https://github.com/sunsetcomp" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero container">
+      <div class="hero-copy reveal">
+        <span class="kicker">Портфолио · sunsetcomp · 2026</span>
+        <h1>Код, который<br><em>хочется показать.</em></h1>
+        <p class="hero-lead">Я делаю небольшие полезные вещи: нативный лаунчер <b>LarpX Next</b> для GTA VI Recomp, коллекцию мини-проектов на <b>12 языках программирования</b>, сайты и живые дашборды. Без лишних зависимостей — только чистый код и внимание к деталям.</p>
+        <div class="hero-actions">
+          <a class="btn btn-accent btn-lg" href="#works">Смотреть работы <span aria-hidden="true">↓</span></a>
+          <a class="btn btn-outline btn-lg" href="https://github.com/sunsetcomp?tab=repositories" target="_blank" rel="noopener">Все репозитории ↗</a>
+        </div>
+        <div class="hero-stats" aria-label="Статистика">
+          <div><b data-stat="langs">12</b><span>языков</span></div>
+          <div><b data-stat="repos">20+</b><span>публичных репо</span></div>
+          <div><b data-stat="downloads">—</b><span>скачиваний LarpX</span></div>
+          <div><b data-stat="stars">—</b><span>звёзд GitHub</span></div>
+        </div>
+      </div>
+      <div class="hero-art reveal">
+        <div class="art-frame">
+          <img src="./banner.png" alt="Sunset Polyglot Showcase — 12 языков программирования" width="1280" height="640">
+        </div>
+        <div class="art-sticker sticker-a"><span>12</span><small>языков<br>в коллекции</small></div>
+        <div class="art-sticker sticker-b"><small>последний релиз</small><b>LarpX 4.1.1</b></div>
+        <div class="art-terminal">
+          <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <code>$ sunset hello world</code>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Python</span><i>✦</i><span>Go</span><i>✦</i><span>C++</span><i>✦</i><span>Rust</span><i>✦</i><span>JavaScript</span><i>✦</i><span>Swift</span><i>✦</i><span>Java</span><i>✦</i><span>Kotlin</span><i>✦</i><span>PHP</span><i>✦</i><span>TypeScript</span><i>✦</i><span>Lua</span><i>✦</i><span>Zig</span><i>✦</i>
+        <span>Python</span><i>✦</i><span>Go</span><i>✦</i><span>C++</span><i>✦</i><span>Rust</span><i>✦</i><span>JavaScript</span><i>✦</i><span>Swift</span><i>✦</i><span>Java</span><i>✦</i><span>Kotlin</span><i>✦</i><span>PHP</span><i>✦</i><span>TypeScript</span><i>✦</i><span>Lua</span><i>✦</i><span>Zig</span><i>✦</i>
+      </div>
+    </div>
+
+    <section class="section container" id="featured">
+      <div class="section-head reveal">
+        <div>
+          <span class="kicker">01 · Главный проект</span>
+          <h2>LarpX Next</h2>
+        </div>
+        <p>Полностью переписанный лаунчер для GTA VI Recomp на Rust + Tauri 2 + TypeScript: ИИ-помощник, онлайн-чат, оверлей, твики и автообновление.</p>
+      </div>
+      <article class="featured-card reveal">
+        <div class="featured-media">
+          <img src="./assets/screenshots/larpx-home.png" alt="Интерфейс LarpX Next" width="1640" height="980" loading="lazy">
+          <span class="media-tag">Rust · Tauri 2 · TypeScript</span>
+        </div>
+        <div class="featured-body">
+          <div class="feature-badges">
+            <span class="pill pill-live">v4.1.1</span>
+            <span class="pill">Windows 10 / 11</span>
+            <span class="pill">Open source</span>
+          </div>
+          <p>Настоящий продукт, а не демо: три темы оформления, запуск игры и раннеров, ИИ-чат, общий чат с уровнями и достижениями, 341 твик с бэкапом и откатом, оверлей, автообновление и публичная статистика.</p>
+          <ul class="check-list">
+            <li>Rust-бэкенд и TypeScript-интерфейс без фреймворков</li>
+            <li>Живой сайт со статистикой и телеметрией</li>
+            <li>Релизы с исходниками и SHA-256</li>
+          </ul>
+          <div class="feature-stats">
+            <div><b data-larp-downloads>—</b><span>скачиваний</span></div>
+            <div><b data-larp-stars>—</b><span>звёзд</span></div>
+            <div><b>4.1.1</b><span>версия</span></div>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-accent" href="https://sunsetcomp.github.io/LarpX/" target="_blank" rel="noopener">Сайт проекта ↗</a>
+            <a class="btn btn-outline" href="https://github.com/sunsetcomp/LarpX/releases/latest" target="_blank" rel="noopener">Скачать</a>
+            <a class="btn btn-outline" href="https://github.com/sunsetcomp/LarpX" target="_blank" rel="noopener">Исходники ↗</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="section container" id="works">
+      <div class="section-head reveal">
+        <div>
+          <span class="kicker">02 · Работы</span>
+          <h2>Что уже сделано</h2>
+        </div>
+        <p>Языковые мини-проекты, приложения и сайты. Всё открыто — исходники лежат на GitHub, а баннеры и оформление сделаны специально для этой коллекции.</p>
+      </div>
+
+      <div class="works-toolbar reveal">
+        <div class="filters" role="tablist" aria-label="Фильтр работ">
+          <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">Все</button>
+          <button class="filter-btn" type="button" data-filter="languages" aria-pressed="false">Языки <span>12</span></button>
+          <button class="filter-btn" type="button" data-filter="apps" aria-pressed="false">Приложения <span>1</span></button>
+          <button class="filter-btn" type="button" data-filter="sites" aria-pressed="false">Сайты <span>3</span></button>
+        </div>
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input id="work-search" type="search" placeholder="Поиск по работам и языкам…" aria-label="Поиск по работам" autocomplete="off">
+        </label>
+      </div>
+      <div class="works-summary"><span id="work-count">16 работ</span></div>
+
+      <div class="works-grid" id="works-grid">
+        <article class="work-card work-featured" data-category="apps" data-search="larpx next gta vi recomp лаунчер rust tauri typescript">
+          <div class="card-cover cover-larpx">
+            <img src="./assets/screenshots/larpx-home.png" alt="LarpX Next" loading="lazy">
+            <span class="cover-badge">Приложение</span>
+          </div>
+          <div class="card-body">
+            <div class="card-top"><span class="card-num">APP</span><span class="card-tag">Rust · Tauri · TS</span></div>
+            <h3>LarpX Next</h3>
+            <p>Лаунчер для GTA VI Recomp: запуск игры и раннеров, ИИ-помощник, онлайн-чат, оверлей, твики и автообновление.</p>
+            <div class="card-links">
+              <a href="https://github.com/sunsetcomp/LarpX" target="_blank" rel="noopener">GitHub ↗</a>
+              <a href="https://sunsetcomp.github.io/LarpX/" target="_blank" rel="noopener">Сайт ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 12 language cards are generated below by app.js -->
+        <article class="work-card site-card" data-category="sites" data-search="sunset city github profile mirror город профиль сайт">
+          <div class="card-cover cover-city">
+            <div class="city-sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <span class="cover-label">SUNSET CITY</span>
+            <span class="cover-badge">Сайт</span>
+          </div>
+          <div class="card-body">
+            <div class="card-top"><span class="card-num">WEB</span><span class="card-tag">Canvas · GitHub API</span></div>
+            <h3>Sunset City</h3>
+            <p>GitHub-профиль в виде неонового города, по которому можно проехать: статистика, вклад, репозитории и LarpX Next.</p>
+            <div class="card-links">
+              <a href="https://sunsetcomp.github.io/" target="_blank" rel="noopener">Открыть сайт ↗</a>
+              <a href="https://github.com/sunsetcomp/sunsetcomp.github.io" target="_blank" rel="noopener">Исходники ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card site-card" data-category="sites" data-search="larpX stats живые данные статистика дашборд telemetry github pages">
+          <div class="card-cover cover-stats">
+            <div class="stats-mock" aria-hidden="true"><i style="height:26%"></i><i style="height:44%"></i><i style="height:32%"></i><i style="height:70%"></i><i style="height:56%"></i><i style="height:88%"></i><i style="height:64%"></i></div>
+            <span class="cover-label">LIVE STATS</span>
+            <span class="cover-badge">Сайт</span>
+          </div>
+          <div class="card-body">
+            <div class="card-top"><span class="card-num">WEB</span><span class="card-tag">HTML · JS · GitHub API</span></div>
+            <h3>LarpX Stats</h3>
+            <p>Живой дашборд проекта: скачивания, релизы, языки, телеметрия устройств, платформы, раннеры и события.</p>
+            <div class="card-links">
+              <a href="https://sunsetcomp.github.io/LarpX/" target="_blank" rel="noopener">Открыть сайт ↗</a>
+              <a href="https://github.com/sunsetcomp/LarpX/tree/main/site" target="_blank" rel="noopener">Исходники ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card site-card" data-category="sites" data-search="sunset showcase портфолио витрина этот сайт">
+          <div class="card-cover cover-showcase">
+            <div class="showcase-mock" aria-hidden="true"><i>Py</i><i>Go</i><i>C++</i><i>Rs</i><i>JS</i><i>Ts</i><i>Swift</i><i>Java</i></div>
+            <span class="cover-label">SHOWCASE</span>
+            <span class="cover-badge">Сайт</span>
+          </div>
+          <div class="card-body">
+            <div class="card-top"><span class="card-num">WEB</span><span class="card-tag">HTML · CSS · JS</span></div>
+            <h3>Sunset Showcase</h3>
+            <p>Этот сайт-портфолио: все работы, языки и ссылки в одном месте. Без сборки и внешних зависимостей.</p>
+            <div class="card-links">
+              <a href="./index.html">Вы здесь</a>
+              <a href="https://github.com/sunsetcomp/sunsetcomp.github.io/tree/main/showcase" target="_blank" rel="noopener">Исходники ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="works-empty" id="work-empty" hidden>Ничего не найдено. Попробуйте другой запрос или сбросьте фильтр.</div>
+    </section>
+
+    <section class="section container" id="languages">
+      <div class="languages-band reveal">
+        <div class="languages-copy">
+          <span class="kicker">03 · Полиглот</span>
+          <h2>12 языков.<br>Один стиль.</h2>
+          <p>Каждый язык — отдельный репозиторий с баннером, README, лицензией и одной и той же маленькой CLI-утилитой: <code>hello</code>, <code>fib</code>, <code>primes</code>. Так удобно сравнивать синтаксис и читать код.</p>
+          <a class="btn btn-accent" href="https://github.com/sunsetcomp?tab=repositories&q=lang-&type=&language=&sort=" target="_blank" rel="noopener">Все 12 репозиториев ↗</a>
+        </div>
+        <div class="lang-chips" aria-label="Список языков">
+          <a href="https://github.com/sunsetcomp/lang-python" target="_blank" rel="noopener" style="--c:#3776AB">Python</a>
+          <a href="https://github.com/sunsetcomp/lang-go" target="_blank" rel="noopener" style="--c:#00ADD8">Go</a>
+          <a href="https://github.com/sunsetcomp/lang-cpp" target="_blank" rel="noopener" style="--c:#00599C">C++</a>
+          <a href="https://github.com/sunsetcomp/lang-rust" target="_blank" rel="noopener" style="--c:#CE422B">Rust</a>
+          <a href="https://github.com/sunsetcomp/lang-javascript" target="_blank" rel="noopener" style="--c:#F7DF1E">JavaScript</a>
+          <a href="https://github.com/sunsetcomp/lang-swift" target="_blank" rel="noopener" style="--c:#F05138">Swift</a>
+          <a href="https://github.com/sunsetcomp/lang-java" target="_blank" rel="noopener" style="--c:#ED8B00">Java</a>
+          <a href="https://github.com/sunsetcomp/lang-kotlin" target="_blank" rel="noopener" style="--c:#7F52FF">Kotlin</a>
+          <a href="https://github.com/sunsetcomp/lang-php" target="_blank" rel="noopener" style="--c:#777BB4">PHP</a>
+          <a href="https://github.com/sunsetcomp/lang-typescript" target="_blank" rel="noopener" style="--c:#3178C6">TypeScript</a>
+          <a href="https://github.com/sunsetcomp/lang-lua" target="_blank" rel="noopener" style="--c:#2C2D72">Lua</a>
+          <a href="https://github.com/sunsetcomp/lang-zig" target="_blank" rel="noopener" style="--c:#F7A41D">Zig</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="about">
+      <div class="section-head reveal">
+        <div>
+          <span class="kicker">04 · Подход</span>
+          <h2>Как я работаю</h2>
+        </div>
+        <p>Мне нравится, когда проект можно открыть, быстро понять и запустить с первой команды.</p>
+      </div>
+      <div class="principles reveal">
+        <article>
+          <span class="principle-num">01</span>
+          <h3>Понятно с первого взгляда</h3>
+          <p>Чистый README, баннер, быстрый старт и пример вывода. Не нужно гадать, как это запустить.</p>
+        </article>
+        <article>
+          <span class="principle-num">02</span>
+          <h3>Ноль лишних зависимостей</h3>
+          <p>Маленькие проекты на стандартной библиотеке, которые легко прочитать целиком за пару минут.</p>
+        </article>
+        <article>
+          <span class="principle-num">03</span>
+          <h3>От идеи до релиза</h3>
+          <p>Не только код: дизайн, документация, сайт, автоматизация сборки и публикация релизов.</p>
+        </article>
+      </div>
+      <div class="about-strip reveal">
+        <div>
+          <span class="kicker">Стек и интересы</span>
+          <div class="stack-row">
+            <span>Rust</span><span>Tauri 2</span><span>TypeScript</span><span>Python</span><span>Go</span><span>C++</span><span>JavaScript</span><span>Swift</span><span>Java</span><span>Kotlin</span><span>PHP</span><span>Lua</span><span>Zig</span><span>GitHub Actions</span>
+          </div>
+        </div>
+        <div class="about-links">
+          <a class="btn btn-ink" href="https://github.com/sunsetcomp" target="_blank" rel="noopener">GitHub профиль ↗</a>
+          <a class="btn btn-outline" href="https://fluxer.gg/lwgea7Sl" target="_blank" rel="noopener">Fluxer-сообщество ↗</a>
+          <a class="btn btn-outline" href="https://sunsetcomp.github.io/" target="_blank" rel="noopener">Sunset City ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark small" aria-hidden="true">S.</span>
+        <span><b>Sunset Showcase</b> · портфолио sunsetcomp</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/sunsetcomp" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/sunsetcomp/LarpX" target="_blank" rel="noopener">LarpX Next</a>
+        <a href="https://sunsetcomp.github.io/LarpX/" target="_blank" rel="noopener">LarpX Stats</a>
+        <a href="https://sunsetcomp.github.io/" target="_blank" rel="noopener">Sunset City</a>
+        <a href="./sitemap.xml">Карта сайта</a>
+      </div>
+      <div class="footer-note">
+        <span>Сделано вручную · 2026 · sunsetcomp</span>
+        <span id="live-note">данные GitHub загружаются…</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lang-modal" id="lang-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card">
+      <button class="modal-close" type="button" data-close-modal aria-label="Закрыть">✕</button>
+      <img id="modal-banner" src="" alt="" width="1280" height="640">
+      <div class="modal-body">
+        <div class="card-top"><span class="card-num" id="modal-num">01 / 12</span><span class="card-tag" id="modal-tag">CLI</span></div>
+        <h2 id="modal-title">Language</h2>
+        <p id="modal-desc"></p>
+        <div class="modal-grid">
+          <div>
+            <h4>Быстрый старт</h4>
+            <pre><code id="modal-start"></code></pre>
+          </div>
+          <div>
+            <h4>Пример вывода</h4>
+            <pre><code id="modal-sample"></code></pre>
+          </div>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-accent" id="modal-repo" href="#" target="_blank" rel="noopener">Открыть репозиторий ↗</a>
+          <button class="btn btn-outline" type="button" data-close-modal>Закрыть</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
