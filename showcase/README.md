@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="banner.png" width="100%" alt="Sunset Showcase — работы и эксперименты sunsetcomp" />
+<img src="banner.png" width="100%" alt="Sunset Showcase — works and experiments by sunsetcomp" />
 
 <br/><br/>
 
@@ -12,36 +12,36 @@
 
 # Sunset Showcase
 
-Второй сайт-портфолио **sunsetcomp**: все работы в одном месте — от нативного лаунчера **LarpX Next** до коллекции мини-проектов на **12 языках программирования**.
+The second portfolio website by **sunsetcomp**: every project in one place — from the native **LarpX Next** launcher to a collection of mini-projects in **13 programming languages** (Python, Go, C++, Rust, JavaScript, Swift, Java, Kotlin, PHP, TypeScript, Lua, Zig and COBOL).
 
-**Открыть сайт:** https://sunsetcomp.github.io/showcase/
+**Open the site:** https://sunsetcomp.github.io/showcase/
 
-Исходники сайта живут в папке [`showcase/`](https://github.com/sunsetcomp/sunsetcomp.github.io/tree/main/showcase) репозитория `sunsetcomp/sunsetcomp.github.io`.
+The source lives in the [`showcase/`](https://github.com/sunsetcomp/sunsetcomp.github.io/tree/main/showcase) folder of the `sunsetcomp/sunsetcomp.github.io` repository.
 
-## Что внутри
+## What's inside
 
-- **LarpX Next** — лаунчер для GTA VI Recomp на Rust + Tauri 2 + TypeScript: ИИ-помощник, онлайн-чат, оверлей, твики и автообновление.
-- **12 языковых мини-проектов** — Python, Go, C++, Rust, JavaScript, Swift, Java, Kotlin, PHP, TypeScript, Lua, Zig. У каждого свой репозиторий, баннер, README и одинаковая маленькая CLI-утилита (`hello`, `fib`, `primes`).
-- **Сайты** — Sunset City (GitHub-профиль в виде неонового города), LarpX Stats (живой дашборд проекта) и сам Sunset Showcase.
+- **LarpX Next** — a launcher for GTA VI Recomp built with Rust + Tauri 2 + TypeScript: AI assistant, online chat, overlay, tweaks and auto-updates.
+- **13 language mini-projects** — Python, Go, C++, Rust, JavaScript, Swift, Java, Kotlin, PHP, TypeScript, Lua, Zig and COBOL. Each has its own repository, banner, README and the same tiny CLI tool (`hello`, `fib`, `primes`). The COBOL edition is licensed under Apache 2.0; the rest use MIT.
+- **Websites** — Sunset City (a drive-through neon GitHub profile), LarpX Stats (a live project dashboard) and Sunset Showcase itself.
 
-## Возможности сайта
+## Website features
 
-- Адаптивный редакционный дизайн в светлой и тёмной теме.
-- Фильтр работ по категориям и живой поиск по названиям и языкам.
-- Карточки языков с баннерами и модальным окном: описание, быстрый старт и пример вывода.
-- Живые счётчики GitHub API: количество репозиториев, звёзды, скачивания LarpX Next.
-- SEO-мета-теги, Open Graph, JSON-LD и карта сайта.
+- Responsive editorial design with light and dark themes.
+- Category filters and live search across all works.
+- Language cards with banners and a details modal: description, quick start and sample output.
+- Live GitHub API counters: public repositories, stars and LarpX Next downloads.
+- SEO metadata, Open Graph, JSON-LD and a sitemap.
 
-## Локальный запуск
+## Run locally
 
-Сайт статический — достаточно открыть `index.html` или поднять простой HTTP-сервер:
+The site is static — open `index.html` directly or serve it with any HTTP server:
 
 ```bash
 python -m http.server 8080
-# затем открыть http://localhost:8080/
+# then open http://localhost:8080/
 ```
 
-## Структура
+## Structure
 
 ```text
 .
@@ -53,14 +53,14 @@ python -m http.server 8080
 ├── robots.txt
 ├── sitemap.xml
 └── assets/
-    ├── banners/      # 12 баннеров языков
-    └── screenshots/  # скриншот LarpX Next
+    ├── banners/      # 13 language banners
+    └── screenshots/  # LarpX Next screenshot
 ```
 
 ---
 
 <div align="center">
 
-Сделано вручную · 2026 · [sunsetcomp](https://github.com/sunsetcomp) · [Fluxer](https://fluxer.gg/lwgea7Sl)
+Handcrafted · 2026 · [sunsetcomp](https://github.com/sunsetcomp) · [Fluxer](https://fluxer.gg/lwgea7Sl)
 
 </div>
