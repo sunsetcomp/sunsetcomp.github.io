@@ -1,4 +1,4 @@
-// Sunset Showcase — портфолио sunsetcomp
+// Sunset Showcase — portfolio of sunsetcomp
 (function () {
   "use strict";
 
@@ -6,82 +6,88 @@
 
   const $ = (sel, root) => (root || document).querySelector(sel);
   const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
-  const nf = new Intl.NumberFormat("ru-RU");
+  const nf = new Intl.NumberFormat("en-US");
   const fmt = (n) => nf.format(Number(n || 0));
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   const LANG_DATA = {
     python: {
       n: 1, name: "Python", repo: "lang-python", file: "main.py", run: "python main.py", tagline: "Readable, batteries-included CLI playground",
-      desc: "Читаемый и лаконичный Python: типизированные функции, срез-решето Эратосфена и разбор аргументов без сторонних библиотек.",
+      desc: "Clean, readable Python: typed functions, a slicing Eratosthenes sieve and argument parsing with zero third-party packages.",
       start: "python main.py hello Sunset\npython main.py fib 10\npython main.py primes 30",
       sample: "Hello, Sunset! Welcome to Python x Sunset Polyglot.\n0 1 1 2 3 5 8 13 21 34\n2 3 5 7 11 13 17 19 23 29"
     },
     go: {
       n: 2, name: "Go", repo: "lang-go", file: "main.go", run: "go run .", tagline: "Simple, fast and compiled. One tiny binary",
-      desc: "Go с его минимализмом: один main.go, стандартная библиотека и мгновенная сборка в нативный бинарник.",
+      desc: "Go at its most minimal: one main.go, the standard library and instant compilation into a native binary.",
       start: "go run . hello Sunset\ngo run . fib 10\ngo run . primes 30",
       sample: "Hello, Sunset! Welcome to Go x Sunset Polyglot.\n0 1 1 2 3 5 8 13 21 34\n2 3 5 7 11 13 17 19 23 29"
     },
     cpp: {
       n: 3, name: "C++", repo: "lang-cpp", file: "main.cpp", run: "g++ -std=c++17 -O2 main.cpp -o sunset && ./sunset", tagline: "Native speed with zero-dependency elegance",
-      desc: "C++17 без внешних зависимостей: векторы, шаблоны и решето простых чисел. Компилируется в крошечный нативный exe.",
+      desc: "C++17 with no external dependencies: vectors, templates and a prime sieve compiled into a tiny native executable.",
       start: "g++ -std=c++17 -O2 main.cpp -o sunset\n./sunset hello Sunset\n./sunset fib 10",
       sample: "Hello, Sunset! Welcome to C++ x Sunset Polyglot.\n0 1 1 2 3 5 8 13 21 34\n2 3 5 7 11 13 17 19 23 29"
     },
     rust: {
       n: 4, name: "Rust", repo: "lang-rust", file: "src/main.rs", run: "cargo run --", tagline: "Fearless concurrency, zero-cost abstractions",
-      desc: "Rust без крейтов: аккуратная работа с заимствованием, unit-тесты прямо в main.rs и понятные сообщения компилятора.",
+      desc: "Rust with zero crates: careful ownership, unit tests right inside main.rs and helpful compiler diagnostics.",
       start: "cargo run -- hello Sunset\ncargo run -- fib 10\ncargo test",
       sample: "Hello, Sunset! Welcome to Rust x Sunset Polyglot.\n0 1 1 2 3 5 8 13 21 34\n2 3 5 7 11 13 17 19 23 29"
     },
     javascript: {
       n: 5, name: "JavaScript", repo: "lang-javascript", file: "index.js", run: "node index.js", tagline: "The language of the web, now on your CLI",
-      desc: "Чистый Node.js без зависимостей: деструктуризация массивов, современный синтаксис и запуск одной командой.",
+      desc: "Plain Node.js with no dependencies: array destructuring, modern syntax and a single-command start.",
       start: "node index.js hello Sunset\nnode index.js fib 10\nnode index.js primes 30",
       sample: "Hello, Sunset! Welcome to JavaScript x Sunset Polyglot.\n0 1 1 2 3 5 8 13 21 34\n2 3 5 7 11 13 17 19 23 29"
     },
     swift: {
       n: 6, name: "Swift", repo: "lang-swift", file: "main.swift", run: "swift main.swift", tagline: "Safe, expressive and delightfully fast",
-      desc: "Swift с его выразительностью: Optionals, замыкания и единый файл main.swift, который запускается через swift main.swift.",
+      desc: "Swift at its most expressive: optionals, closures and a single main.swift that runs with swift main.swift.",
       start: "swift main.swift hello Sunset\nswift main.swift fib 10\nswift main.swift primes 30",
       sample: "Hello, Sunset! Welcome to Swift x Sunset Polyglot.\n0 1 1 2 3 5 8 13 21 34\n2 3 5 7 11 13 17 19 23 29"
     },
     java: {
       n: 7, name: "Java", repo: "lang-java", file: "SunsetCli.java", run: "java SunsetCli.java", tagline: "Write once, run everywhere — even in 2026",
-      desc: "Java 17 с запуском одним файлом: switch-выражения, ArrayList и StringJoiner. Работает даже без предварительной компиляции.",
+      desc: "Java 17 as a single-file program: switch expressions, ArrayList and StringJoiner, runnable without a prior compile step.",
       start: "java SunsetCli.java hello Sunset\njava SunsetCli.java fib 10\njava SunsetCli.java primes 30",
       sample: "Hello, Sunset! Welcome to Java x Sunset Polyglot.\n0 1 1 2 3 5 8 13 21 34\n2 3 5 7 11 13 17 19 23 29"
     },
     kotlin: {
       n: 8, name: "Kotlin", repo: "lang-kotlin", file: "Main.kt", run: "kotlinc Main.kt -include-runtime -d sunset.jar && java -jar sunset.jar", tagline: "Concise, modern, multiplatform JVM power",
-      desc: "Kotlin в одном файле: лаконичные функции-расширения, coerceIn, repeat и joinToString — JVM-мощь без многословности.",
+      desc: "Kotlin in one file: concise functions, coerceIn, repeat and joinToString — full JVM power without the verbosity.",
       start: "kotlinc Main.kt -include-runtime -d sunset.jar\njava -jar sunset.jar hello Sunset\njava -jar sunset.jar fib 10",
       sample: "Hello, Sunset! Welcome to Kotlin x Sunset Polyglot.\n0 1 1 2 3 5 8 13 21 34\n2 3 5 7 11 13 17 19 23 29"
     },
     php: {
       n: 9, name: "PHP", repo: "lang-php", file: "index.php", run: "php index.php", tagline: "The pragmatic web workhorse, clean and simple",
-      desc: "Современный PHP 8.1: strict_types, деструктуризация массивов, функции и аккуратный CLI-скрипт без Composer.",
+      desc: "Modern PHP 8.1: strict_types, array destructuring, functions and a tidy CLI script without Composer.",
       start: "php index.php hello Sunset\nphp index.php fib 10\nphp index.php primes 30",
       sample: "Hello, Sunset! Welcome to PHP x Sunset Polyglot.\n0 1 1 2 3 5 8 13 21 34\n2 3 5 7 11 13 17 19 23 29"
     },
     typescript: {
       n: 10, name: "TypeScript", repo: "lang-typescript", file: "src/main.ts", run: "npm run build && node dist/main.js", tagline: "JavaScript with types and a safety net",
-      desc: "TypeScript со строгими типами, tsconfig и сборкой через tsc. Пример того, как типы делают даже маленький CLI надёжнее.",
+      desc: "Strict TypeScript with tsconfig and a tsc build step: a neat example of how types make even a tiny CLI safer.",
       start: "npm install\nnpm run build\nnode dist/main.js hello Sunset",
       sample: "Hello, Sunset! Welcome to TypeScript x Sunset Polyglot.\n0 1 1 2 3 5 8 13 21 34\n2 3 5 7 11 13 17 19 23 29"
     },
     lua: {
       n: 11, name: "Lua", repo: "lang-lua", file: "main.lua", run: "lua main.lua", tagline: "Small, embeddable and lightning fast",
-      desc: "Lua 5.4: таблицы, функции, table.concat и глобальный arg. Минимум синтаксиса — максимум читаемости.",
+      desc: "Lua 5.4: tables, functions, table.concat and the global arg. Minimal syntax with maximum readability.",
       start: "lua main.lua hello Sunset\nlua main.lua fib 10\nlua main.lua primes 30",
       sample: "Hello, Sunset! Welcome to Lua x Sunset Polyglot.\n0 1 1 2 3 5 8 13 21 34\n2 3 5 7 11 13 17 19 23 29"
     },
     zig: {
       n: 12, name: "Zig", repo: "lang-zig", file: "main.zig", run: "zig run main.zig --", tagline: "Modern systems programming without hidden magic",
-      desc: "Zig 0.13: явный аллокатор, ArrayList, @min/@memset и никакой скрытой магии. Отличный способ заглянуть в системное программирование.",
+      desc: "Zig 0.13: explicit allocators, ArrayList, @min and @memset with zero hidden magic — a great look into systems programming.",
       start: "zig run main.zig -- hello Sunset\nzig run main.zig -- fib 10\nzig run main.zig -- primes 30",
       sample: "Hello, Sunset! Welcome to Zig x Sunset Polyglot.\n0 1 1 2 3 5 8 13 21 34\n2 3 5 7 11 13 17 19 23 29"
+    },
+    cobol: {
+      n: 13, name: "COBOL", repo: "lang-cobol", file: "main.cob", run: "cobc -x -free main.cob -o sunset && ./sunset", tagline: "Classic enterprise COBOL with a modern twist",
+      desc: "Classic COBOL divisions compiled with GnuCOBOL: IDENTIFICATION, DATA and PROCEDURE, an Apache 2.0 license and the same tiny CLI.",
+      start: "cobc -x -free main.cob -o sunset\n./sunset hello Sunset\n./sunset fib 10",
+      sample: "Hello, Sunset! Welcome to COBOL x Sunset Polyglot.\n0 1 1 2 3 5 8 13 21 34\n2 3 5 7 11 13 17 19 23 29"
     }
   };
 
@@ -135,16 +141,16 @@
       const d = LANG_DATA[key];
       const num = String(d.n).padStart(2, "0");
       return '<article class="work-card lang-card" data-category="languages" data-key="' + esc(key) + '" data-search="' +
-        esc((key + " " + d.name + " " + d.tagline + " " + d.desc + " cli язык программирования").toLowerCase()) + '">' +
+        esc((key + " " + d.name + " " + d.tagline + " " + d.desc + " cli programming language").toLowerCase()) + '">' +
         '<div class="card-cover"><img src="./assets/banners/' + esc(key) + '.png" alt="' + esc(d.name) + ' — Sunset Polyglot" width="1280" height="640" loading="lazy">' +
-        '<span class="cover-badge">Язык · ' + num + '</span></div>' +
+        '<span class="cover-badge">Language · ' + num + '</span></div>' +
         '<div class="card-body">' +
-        '<div class="card-top"><span class="card-num">' + num + ' / 12</span><span class="card-tag">CLI · 0 зависимостей</span></div>' +
+        '<div class="card-top"><span class="card-num">' + num + ' / 13</span><span class="card-tag">CLI · 0 dependencies</span></div>' +
         '<h3>' + esc(d.name) + '</h3>' +
-        '<p>' + esc(d.tagline) + '. Мини-CLI: <code>hello</code>, <code>fib</code>, <code>primes</code>.</p>' +
+        '<p>' + esc(d.tagline) + '. Tiny CLI: <code>hello</code>, <code>fib</code>, <code>primes</code>.</p>' +
         '<div class="card-code"><span class="prompt">$</span>' + esc(d.run) + ' hello Sunset</div>' +
         '<div class="card-links">' +
-        '<button class="lang-open" type="button" data-lang="' + esc(key) + '">Подробнее</button>' +
+        '<button class="lang-open" type="button" data-lang="' + esc(key) + '">Details</button>' +
         '<a href="https://github.com/sunsetcomp/' + esc(d.repo) + '" target="_blank" rel="noopener">GitHub ↗</a>' +
         '</div></div></article>';
     }).join("");
@@ -156,12 +162,8 @@
   let activeFilter = "all";
   let searchQuery = "";
 
-  function pluralWorks(n) {
-    const mod10 = n % 10;
-    const mod100 = n % 100;
-    if (mod10 === 1 && mod100 !== 11) return "работа";
-    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return "работы";
-    return "работ";
+  function worksLabel(n) {
+    return n + (n === 1 ? " work" : " works");
   }
 
   function applyFilters() {
@@ -174,7 +176,7 @@
       if (show) visible++;
     });
     const count = $("#work-count");
-    if (count) count.textContent = "Показано " + visible + " " + pluralWorks(visible);
+    if (count) count.textContent = "Showing " + worksLabel(visible);
     const empty = $("#work-empty");
     if (empty) empty.hidden = visible > 0;
   }
@@ -208,7 +210,7 @@
     lastFocus = document.activeElement;
     $("#modal-banner").src = "./assets/banners/" + key + ".png";
     $("#modal-banner").alt = d.name + " — Sunset Polyglot banner";
-    $("#modal-num").textContent = String(d.n).padStart(2, "0") + " / 12";
+    $("#modal-num").textContent = String(d.n).padStart(2, "0") + " / 13";
     $("#modal-tag").textContent = d.file;
     $("#modal-title").textContent = d.name;
     $("#modal-desc").textContent = d.desc;
@@ -272,9 +274,9 @@
         setLarp("downloads", fmt(larpStats.totalDownloads));
         updated = true;
       }
-      if (note) note.textContent = updated ? "GitHub API · данные обновлены " + new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" }) : "GitHub API недоступен — показаны статичные данные";
+      if (note) note.textContent = updated ? "GitHub API · updated " + new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" }) : "GitHub API unavailable — showing static data";
     } catch {
-      if (note) note.textContent = "GitHub API недоступен — показаны статичные данные";
+      if (note) note.textContent = "GitHub API unavailable — showing static data";
     }
   }
 
